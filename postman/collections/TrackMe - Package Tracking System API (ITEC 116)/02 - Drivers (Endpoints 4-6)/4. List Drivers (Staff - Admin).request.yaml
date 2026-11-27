@@ -1,0 +1,9 @@
+$kind: http-request
+name: 4. List Drivers (Staff / Admin)
+url: "{{baseUrl}}/drivers?page=1&limit=10&isAvailable=true"
+method: GET
+queryParams:
+  page: "1"
+  limit: "10"
+  isAvailable: "true"
+order: 1000

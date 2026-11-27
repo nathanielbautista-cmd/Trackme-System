@@ -1,0 +1,14 @@
+$kind: http-request
+name: 3. Update Customer Fields (Customer Own / Admin)
+url: "{{baseUrl}}/customers/1"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "phone": "09179998888",
+      "address": "125 Aguinaldo Hwy, Dasmariñas, Cavite"
+    }
+order: 3000

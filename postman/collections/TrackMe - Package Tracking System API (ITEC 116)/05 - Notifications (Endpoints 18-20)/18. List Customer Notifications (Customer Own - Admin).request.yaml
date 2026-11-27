@@ -1,0 +1,8 @@
+$kind: http-request
+name: 18. List Customer Notifications (Customer Own / Admin)
+url: "{{baseUrl}}/notifications?page=1&limit=10"
+method: GET
+queryParams:
+  page: "1"
+  limit: "10"
+order: 1000

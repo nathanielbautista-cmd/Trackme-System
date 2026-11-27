@@ -1,0 +1,18 @@
+$kind: http-request
+name: 9. Register Package (Staff / Admin)
+url: "{{baseUrl}}/packages"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "customerId": 1,
+      "packageDescription": "Ergonomic Office Chair",
+      "weight": 12.50,
+      "originAddress": "Pasig Warehouse, Metro Manila",
+      "destinationAddress": "123 Aguinaldo Hwy, Dasmariñas, Cavite",
+      "estimatedDeliveryDate": "2026-11-28"
+    }
+order: 3000

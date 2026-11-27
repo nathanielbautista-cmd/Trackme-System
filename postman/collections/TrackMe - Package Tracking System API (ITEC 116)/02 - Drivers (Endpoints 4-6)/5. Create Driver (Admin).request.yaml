@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/drivers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "firstName": "Marco",
+      "lastName": "Villanueva",
+      "email": "marco.driver@trackme.ph",
+      "phone": "09184443322",
+      "licenseNumber": "N03-24-987654",
+      "isAvailable": true,
+      "password": "TrackMe@2026"
+    }
+order: 2000

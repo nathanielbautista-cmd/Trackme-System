@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/customers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "firstName": "Elena",
+      "lastName": "Garcia",
+      "email": "elena.garcia@trackme.ph",
+      "phone": "09175551234",
+      "address": "789 Salitran Road, Dasmariñas, Cavite",
+      "password": "TrackMe@2026"
+    }
+auth:
+  type: noauth
+order: 2000

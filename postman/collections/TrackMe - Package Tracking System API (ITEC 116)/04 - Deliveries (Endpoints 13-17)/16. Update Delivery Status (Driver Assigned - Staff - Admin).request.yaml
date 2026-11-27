@@ -1,0 +1,14 @@
+$kind: http-request
+name: 16. Update Delivery Status (Driver Assigned / Staff / Admin)
+url: "{{baseUrl}}/deliveries/1"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "deliveryStatus": "Delivered",
+      "remarks": "Received by recipient at front gate"
+    }
+order: 4000

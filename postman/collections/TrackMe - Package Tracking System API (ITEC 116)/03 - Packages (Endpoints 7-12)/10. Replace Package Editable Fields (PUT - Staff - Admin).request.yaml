@@ -1,0 +1,18 @@
+$kind: http-request
+name: 10. Replace Package Editable Fields (PUT - Staff / Admin)
+url: "{{baseUrl}}/packages/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "customerId": 1,
+      "packageDescription": "Ergonomic Mesh Office Chair (Updated)",
+      "weight": 13.00,
+      "originAddress": "Pasig Warehouse, Metro Manila",
+      "destinationAddress": "123 Aguinaldo Hwy, Dasmariñas, Cavite",
+      "estimatedDeliveryDate": "2026-11-29"
+    }
+order: 4000

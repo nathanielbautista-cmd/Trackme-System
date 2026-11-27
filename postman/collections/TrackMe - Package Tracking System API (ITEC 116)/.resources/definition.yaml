@@ -1,0 +1,12 @@
+$kind: collection
+description: Complete REST API Collection for TrackMe (Bautista, Nathaniel S. - BSIT-4A). Covers 3 JWT Auth endpoints and all 20 CRUD endpoints across Customers, Drivers, Packages, Deliveries, and Notifications.
+variables:
+  baseUrl: http://localhost:3000/api/v1
+  accessToken: ""
+  refreshToken: ""
+auth:
+  - id: 6022dd7b-9c05-43d6-be1b-18e6ad86dd89
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{accessToken}}"

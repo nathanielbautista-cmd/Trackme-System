@@ -1,0 +1,16 @@
+$kind: http-request
+name: 19. Create Notification (Staff / Admin)
+url: "{{baseUrl}}/notifications"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "customerId": 1,
+      "packageId": 1,
+      "message": "Your package is out for delivery today.",
+      "notificationType": "Delivery Alert"
+    }
+order: 2000

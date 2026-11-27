@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/drivers/1"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "isAvailable": false
+    }
+order: 3000

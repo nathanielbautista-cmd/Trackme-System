@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: b7205588-1467-469e-8b7d-af4bb6df2b2a
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/TrackMe - Package Tracking System API (ITEC 116): 5231bdd5-fbd8-4076-84e4-ae6ea74ac6cb
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

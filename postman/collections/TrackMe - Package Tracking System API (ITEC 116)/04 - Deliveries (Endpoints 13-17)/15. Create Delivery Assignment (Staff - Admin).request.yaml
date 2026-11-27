@@ -1,0 +1,17 @@
+$kind: http-request
+name: 15. Create Delivery Assignment (Staff / Admin)
+url: "{{baseUrl}}/deliveries"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "packageId": 1,
+      "driverId": 1,
+      "deliveryDate": "2026-11-25",
+      "deliveryAddress": "123 Aguinaldo Hwy, Dasmariñas, Cavite",
+      "remarks": "Handle with care - fragile electronics"
+    }
+order: 3000

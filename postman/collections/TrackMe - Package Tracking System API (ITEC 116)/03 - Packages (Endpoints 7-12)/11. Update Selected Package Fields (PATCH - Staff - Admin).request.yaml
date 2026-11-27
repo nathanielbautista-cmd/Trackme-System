@@ -1,0 +1,13 @@
+$kind: http-request
+name: 11. Update Selected Package Fields (PATCH - Staff / Admin)
+url: "{{baseUrl}}/packages/1"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "status": "In Transit"
+    }
+order: 5000

@@ -1,0 +1,367 @@
+{
+  "info": {
+    "name": "TrackMe - Package Tracking System API (ITEC 116)",
+    "description": "Complete REST API Collection for TrackMe (Bautista, Nathaniel S. - BSIT-4A). Covers 3 JWT Auth endpoints and all 20 CRUD endpoints across Customers, Drivers, Packages, Deliveries, and Notifications.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "00 - Authentication & Security (Activity 06)",
+      "item": [
+        {
+          "name": "Login (Admin / Staff / Driver / Customer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.accessToken) { pm.collectionVariables.set('accessToken', res.accessToken); }",
+                  "if (res.refreshToken) { pm.collectionVariables.set('refreshToken', res.refreshToken); }",
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@trackme.ph\",\n  \"password\": \"TrackMe@2026\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Authenticated Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/profile"
+          }
+        },
+        {
+          "name": "Refresh Access Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/refresh"
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 - Customers (Endpoints 1-3)",
+      "item": [
+        {
+          "name": "1. List Customers (Admin)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers?page=1&limit=10"
+          }
+        },
+        {
+          "name": "2. Register Customer (Public)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Elena\",\n  \"lastName\": \"Garcia\",\n  \"email\": \"elena.garcia@trackme.ph\",\n  \"phone\": \"09175551234\",\n  \"address\": \"789 Salitran Road, Dasmari\u00f1as, Cavite\",\n  \"password\": \"TrackMe@2026\"\n}"
+            },
+            "url": "{{baseUrl}}/customers"
+          }
+        },
+        {
+          "name": "3. Update Customer Fields (Customer Own / Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"09179998888\",\n  \"address\": \"125 Aguinaldo Hwy, Dasmari\u00f1as, Cavite\"\n}"
+            },
+            "url": "{{baseUrl}}/customers/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Drivers (Endpoints 4-6)",
+      "item": [
+        {
+          "name": "4. List Drivers (Staff / Admin)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/drivers?page=1&limit=10&isAvailable=true"
+          }
+        },
+        {
+          "name": "5. Create Driver (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Marco\",\n  \"lastName\": \"Villanueva\",\n  \"email\": \"marco.driver@trackme.ph\",\n  \"phone\": \"09184443322\",\n  \"licenseNumber\": \"N03-24-987654\",\n  \"isAvailable\": true,\n  \"password\": \"TrackMe@2026\"\n}"
+            },
+            "url": "{{baseUrl}}/drivers"
+          }
+        },
+        {
+          "name": "6. Update Driver (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isAvailable\": false\n}"
+            },
+            "url": "{{baseUrl}}/drivers/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Packages (Endpoints 7-12)",
+      "item": [
+        {
+          "name": "7. List Visible Packages",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/packages?page=1&limit=10"
+          }
+        },
+        {
+          "name": "8. Get Single Package",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/packages/1"
+          }
+        },
+        {
+          "name": "9. Register Package (Staff / Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"packageDescription\": \"Ergonomic Office Chair\",\n  \"weight\": 12.50,\n  \"originAddress\": \"Pasig Warehouse, Metro Manila\",\n  \"destinationAddress\": \"123 Aguinaldo Hwy, Dasmari\u00f1as, Cavite\",\n  \"estimatedDeliveryDate\": \"2026-11-28\"\n}"
+            },
+            "url": "{{baseUrl}}/packages"
+          }
+        },
+        {
+          "name": "10. Replace Package Editable Fields (PUT - Staff / Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"packageDescription\": \"Ergonomic Mesh Office Chair (Updated)\",\n  \"weight\": 13.00,\n  \"originAddress\": \"Pasig Warehouse, Metro Manila\",\n  \"destinationAddress\": \"123 Aguinaldo Hwy, Dasmari\u00f1as, Cavite\",\n  \"estimatedDeliveryDate\": \"2026-11-29\"\n}"
+            },
+            "url": "{{baseUrl}}/packages/1"
+          }
+        },
+        {
+          "name": "11. Update Selected Package Fields (PATCH - Staff / Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"In Transit\"\n}"
+            },
+            "url": "{{baseUrl}}/packages/1"
+          }
+        },
+        {
+          "name": "12. Delete Package (Admin)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/packages/2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Deliveries (Endpoints 13-17)",
+      "item": [
+        {
+          "name": "13. List Visible Deliveries",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/deliveries?page=1&limit=10"
+          }
+        },
+        {
+          "name": "14. Get Single Delivery",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/deliveries/1"
+          }
+        },
+        {
+          "name": "15. Create Delivery Assignment (Staff / Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"packageId\": 1,\n  \"driverId\": 1,\n  \"deliveryDate\": \"2026-11-25\",\n  \"deliveryAddress\": \"123 Aguinaldo Hwy, Dasmari\u00f1as, Cavite\",\n  \"remarks\": \"Handle with care - fragile electronics\"\n}"
+            },
+            "url": "{{baseUrl}}/deliveries"
+          }
+        },
+        {
+          "name": "16. Update Delivery Status (Driver Assigned / Staff / Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deliveryStatus\": \"Delivered\",\n  \"remarks\": \"Received by recipient at front gate\"\n}"
+            },
+            "url": "{{baseUrl}}/deliveries/1"
+          }
+        },
+        {
+          "name": "17. Delete Delivery (Admin)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/deliveries/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Notifications (Endpoints 18-20)",
+      "item": [
+        {
+          "name": "18. List Customer Notifications (Customer Own / Admin)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notifications?page=1&limit=10"
+          }
+        },
+        {
+          "name": "19. Create Notification (Staff / Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"packageId\": 1,\n  \"message\": \"Your package is out for delivery today.\",\n  \"notificationType\": \"Delivery Alert\"\n}"
+            },
+            "url": "{{baseUrl}}/notifications"
+          }
+        },
+        {
+          "name": "20. Delete Notification (Admin)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/notifications/1"
+          }
+        }
+      ]
+    }
+  ]
+}
